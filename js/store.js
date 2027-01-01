@@ -1,4 +1,4 @@
-/* Cart, coupon, GCLID capture, and demo order storage */
+/* Cart, coupon, click-ID capture, and order state */
 (function () {
   var CART_KEY = 'novagear_cart_v1';
   var COUPON_KEY = 'novagear_coupon_v1';
@@ -78,10 +78,10 @@
     var normalized = String(code || '').trim().toUpperCase();
     if (!normalized) {
       localStorage.removeItem(COUPON_KEY);
-      return { ok: true, code: '', message: 'Coupon removed.' };
+      return { ok: true, code: '', message: 'Promo code removed.' };
     }
     if (!VALID_COUPONS[normalized]) {
-      return { ok: false, message: 'Invalid code. Try SAVE10 or WELCOME20.' };
+      return { ok: false, message: 'Invalid promo code. Try SAVE10 or WELCOME20.' };
     }
     localStorage.setItem(COUPON_KEY, normalized);
     return { ok: true, code: normalized, rule: VALID_COUPONS[normalized], message: 'Applied ' + normalized + ' (' + VALID_COUPONS[normalized].label + ').' };

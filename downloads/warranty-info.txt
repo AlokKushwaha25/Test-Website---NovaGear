@@ -1,12 +1,10 @@
-NovaGear Demo Store - Warranty & Return Policy
-==============================================
-
-This is a dummy text file created for practicing File Download Tracking
-in Google Tag Manager (GTM) and Google Analytics 4 (GA4).
+NovaGear Warranty & Return Policy
+=================================
 
 - Footwear & Audio: 2-Year Limited Warranty
 - Wearables: 1-Year Limited Warranty
 - Backpacks: 5-Year Limited Warranty
 - Lighting: 2-Year Limited Warranty
 
-No real orders or warranties exist for this sandbox store.
+30-day hassle-free returns on all unused items in original packaging.
+Support: support@novagear.example

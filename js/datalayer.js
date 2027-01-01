@@ -1,26 +1,14 @@
-/* Standardized Google Tag Manager / GA4 / Meta / Google Ads dataLayer helpers */
+/* Clean background dataLayer events for GTM / GA4 / Google Ads / Meta Pixel */
 (function () {
   window.dataLayer = window.dataLayer || [];
-  window.__DL_HISTORY = window.__DL_HISTORY || [];
-
-  function record(payload) {
-    window.__DL_HISTORY.push({
-      time: new Date().toLocaleTimeString(),
-      payload: JSON.parse(JSON.stringify(payload))
-    });
-    window.dispatchEvent(new CustomEvent('novagear:datalayer-push', { detail: payload }));
-  }
 
   function push(payload) {
     window.dataLayer.push(payload);
-    record(payload);
   }
 
   function pushEcommerce(eventName, ecommerceData, extra) {
-    // Always clear previous ecommerce object first (Google best practice)
     push({ ecommerce: null });
-    var obj = Object.assign({ event: eventName, ecommerce: ecommerceData }, extra || {});
-    push(obj);
+    push(Object.assign({ event: eventName, ecommerce: ecommerceData }, extra || {}));
   }
 
   function pushPageContext(meta) {
@@ -30,7 +18,6 @@
       page_category: meta.pageCategory || 'general',
       page_title: document.title,
       currency: 'USD',
-      site_environment: location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? 'local' : 'production',
       user_logged_in: false,
       cart_item_count: window.ShopStore ? window.ShopStore.getTotals().itemCount : 0,
       gclid: window.ShopStore ? window.ShopStore.getGclid() : '',
@@ -44,11 +31,10 @@
     pushPageContext: pushPageContext,
 
     viewItemList: function (listName, products) {
-      var items = products.map(function (p, i) { return window.ShopStore.toGA4Item(p, 1, i); });
       pushEcommerce('view_item_list', {
         item_list_id: listName.toLowerCase().replace(/\s+/g, '_'),
         item_list_name: listName,
-        items: items
+        items: products.map(function (p, i) { return window.ShopStore.toGA4Item(p, 1, i); })
       });
     },
 
@@ -66,21 +52,18 @@
         value: Number(product.price.toFixed(2)),
         items: [window.ShopStore.toGA4Item(product, 1)]
       }, {
-        // Handy flat fields for Meta Pixel ViewContent & Ads Remarketing practice
         content_ids: [product.id],
         content_name: product.name,
         content_category: product.category,
-        content_type: 'product',
-        product_price: Number(product.price.toFixed(2))
+        content_type: 'product'
       });
     },
 
     addToCart: function (product, qty) {
       qty = qty || 1;
-      var value = Number((product.price * qty).toFixed(2));
       pushEcommerce('add_to_cart', {
         currency: 'USD',
-        value: value,
+        value: Number((product.price * qty).toFixed(2)),
         items: [window.ShopStore.toGA4Item(product, qty)]
       }, {
         content_ids: [product.id],
@@ -139,7 +122,7 @@
       pushEcommerce('add_payment_info', {
         currency: totals.currency,
         value: totals.total,
-        payment_type: paymentType || 'Credit Card (Demo)',
+        payment_type: paymentType || 'Credit Card',
         items: totals.items.map(function (item) {
           return window.ShopStore.toGA4Item(item.product, item.quantity);
         })
@@ -167,7 +150,6 @@
           };
         })
       }, {
-        // User-provided data for Google Ads Enhanced Conversions & Meta Advanced Matching
         user_data: order.userData,
         content_ids: order.items.map(function (i) { return i.id; }),
         content_type: 'product',

@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shopping Cart | NovaGear Demo Store</title>
-  <meta name="description" content="Review cart items, test quantity updates, remove items, and apply coupon codes (SAVE10, WELCOME20)." />
-  <meta property="og:site_name" content="NovaGear Demo Store" />
+  <title>Shopping Cart | NovaGear</title>
+  <meta name="description" content="Review the items in your NovaGear shopping cart and apply promo codes before checkout." />
+  <meta property="og:site_name" content="NovaGear" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shopping Cart | NovaGear Demo Store" />
-  <meta property="og:description" content="Cart page firing GA4 view_cart, remove_from_cart, and coupon_applied events." />
+  <meta property="og:title" content="Shopping Cart | NovaGear" />
 
   <script>window.dataLayer = window.dataLayer || [];</script>
-  <!-- GOOGLE TAG MANAGER (HEAD) - Replace GTM-XXXXXXX
+  <!-- Google Tag Manager (replace GTM-XXXXXXX and uncomment)
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -22,7 +21,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body data-page-type="cart" data-base="">
-  <!-- GOOGLE TAG MANAGER (NOSCRIPT)
+  <!-- Google Tag Manager (noscript)
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   -->
@@ -35,10 +34,9 @@
       <div class="steps-bar">
         <span class="step-chip active">1. Cart</span>
         <span class="step-chip">2. Checkout</span>
-        <span class="step-chip">3. Thank You</span>
+        <span class="step-chip">3. Confirmation</span>
       </div>
-      <h1 style="margin:0 0 8px;">Your Shopping Cart</h1>
-      <p style="color:var(--text-muted);margin:0 0 24px;">Fires <code>view_cart</code> on load, <code>remove_from_cart</code> on remove, and <code>coupon_applied</code> when applying <strong>SAVE10</strong> or <strong>WELCOME20</strong>.</p>
+      <h1 style="margin:0 0 24px;">Your Shopping Cart</h1>
 
       <div id="cart-content"></div>
     </div>

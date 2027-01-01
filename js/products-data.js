@@ -1,4 +1,4 @@
-/* Single source of truth for NovaGear's 5 demo products */
+/* Product catalog data for NovaGear */
 window.NOVAGEAR_PRODUCTS = [
   {
     id: 'SKU-101',
@@ -14,15 +14,6 @@ window.NOVAGEAR_PRODUCTS = [
     reviews: 142,
     stock: 'In Stock',
     shortDesc: 'Lightweight carbon-plate daily trainer engineered for road speed and all-day cushion.',
-    longDesc: 'Built with dual-density responsive foam and a breathable knit upper, the AeroPulse Running Shoes deliver snappy toe-offs without sacrificing ankle stability. Great for testing Footwear category remarketing and product-level GA4/Meta Pixel ViewContent events.',
-    specs: {
-      'SKU / Content ID': 'SKU-101',
-      'Category': 'Footwear',
-      'Weight': '242g',
-      'Drop': '8mm',
-      'Colorway': 'Midnight Indigo',
-      'Warranty': '2 Years'
-    },
     accent: '#4f46e5',
     bgSoft: '#eef2ff'
   },
@@ -40,15 +31,6 @@ window.NOVAGEAR_PRODUCTS = [
     reviews: 218,
     stock: 'In Stock',
     shortDesc: 'Hybrid active noise-canceling over-ear headphones with 42-hour battery and spatial audio.',
-    longDesc: 'Block out studio chatter or flight hum with adaptive 6-microphone active noise cancellation. Nimbus ANC Headphones connect seamlessly over Bluetooth 5.4 with multipoint pairing and USB-C fast charge.',
-    specs: {
-      'SKU / Content ID': 'SKU-102',
-      'Category': 'Audio',
-      'Battery Life': '42 Hours (ANC On)',
-      'Driver Size': '40mm Titanium',
-      'Charging': 'USB-C Fast Charge',
-      'Warranty': '2 Years'
-    },
     accent: '#0ea5e9',
     bgSoft: '#e0f2fe'
   },
@@ -66,15 +48,6 @@ window.NOVAGEAR_PRODUCTS = [
     reviews: 96,
     stock: 'In Stock',
     shortDesc: 'AMOLED GPS fitness watch featuring heart-rate zones, sleep recovery, and 10-day battery.',
-    longDesc: 'Track workouts, recovery scores, and notifications on a crisp sapphire-glass AMOLED display. Waterproof to 5ATM with built-in dual-band GPS and offline route guidance.',
-    specs: {
-      'SKU / Content ID': 'SKU-103',
-      'Category': 'Wearables',
-      'Case Size': '44mm Aluminum',
-      'Battery Life': '10 Days Typical',
-      'Water Resistance': '5ATM',
-      'Warranty': '1 Year'
-    },
     accent: '#10b981',
     bgSoft: '#d1fae5'
   },
@@ -92,15 +65,6 @@ window.NOVAGEAR_PRODUCTS = [
     reviews: 74,
     stock: 'In Stock',
     shortDesc: 'Water-resistant 24L commuter pack with padded 16-inch laptop sleeve and luggage pass-through.',
-    longDesc: 'Designed for remote workers and weekend travelers, the Nomad Backpack pairs seam-sealed recycled ripstop fabric with quick-access tech pockets and ergonomic contoured straps.',
-    specs: {
-      'SKU / Content ID': 'SKU-104',
-      'Category': 'Accessories',
-      'Capacity': '24 Liters',
-      'Laptop Compartment': 'Up to 16 inches',
-      'Material': 'Recycled Ripstop',
-      'Warranty': '5 Years'
-    },
     accent: '#f59e0b',
     bgSoft: '#fef3c7'
   },
@@ -118,15 +82,6 @@ window.NOVAGEAR_PRODUCTS = [
     reviews: 63,
     stock: 'Low Stock',
     shortDesc: 'Minimalist rechargeable LED desk lamp with stepless dimming and warm-to-cool color tuning.',
-    longDesc: 'Elevate any workspace with glare-free CRI 95+ illumination. Touch controls adjust brightness and color temperature from 2700K cozy warm to 5500K crisp daylight.',
-    specs: {
-      'SKU / Content ID': 'SKU-105',
-      'Category': 'Accessories',
-      'Color Temp': '2700K – 5500K',
-      'CRI Rating': '95+',
-      'Battery': '18 Hours Wireless',
-      'Warranty': '2 Years'
-    },
     accent: '#8b5cf6',
     bgSoft: '#ede9fe'
   }

@@ -1,4 +1,4 @@
-/* Page-specific rendering & event wiring */
+/* Page rendering & storefront interactions */
 (function () {
   function buildProductCard(product, listName, index) {
     var href = window.ShopUI.href(product.url);
@@ -7,7 +7,7 @@
         window.getProductSvg(product) +
       '</a>' +
       '<div class="product-body">' +
-        '<div class="product-meta"><span>' + product.category + '</span><span>' + product.id + '</span></div>' +
+        '<div class="product-meta"><span>' + product.category + '</span><span>&#9733; ' + product.rating + '</span></div>' +
         '<h3 class="product-title"><a href="' + href + '" data-select-product="' + product.id + '" data-list="' + listName + '" data-index="' + index + '">' + product.name + '</a></h3>' +
         '<p class="product-desc">' + product.shortDesc + '</p>' +
         '<div class="product-footer">' +
@@ -45,37 +45,40 @@
 
   function initHomePage() {
     window.ShopDL.pushPageContext({ pageType: 'home', pageCategory: 'storefront' });
+
+    var heroArt = document.getElementById('hero-spotlight-media');
+    if (heroArt) {
+      var spotlight = window.getProductById('SKU-102');
+      if (spotlight) heroArt.innerHTML = window.getProductSvg(spotlight);
+    }
+
     var grid = document.getElementById('featured-products-grid');
     if (grid) {
       grid.innerHTML = window.NOVAGEAR_PRODUCTS.map(function (p, i) {
-        return buildProductCard(p, 'Homepage Featured', i);
+        return buildProductCard(p, 'Featured Collection', i);
       }).join('');
       bindProductCardActions(grid);
-      window.ShopDL.viewItemList('Homepage Featured', window.NOVAGEAR_PRODUCTS);
+      window.ShopDL.viewItemList('Featured Collection', window.NOVAGEAR_PRODUCTS);
     }
 
-    // Newsletter form
     var newsForm = document.getElementById('newsletter-form');
     if (newsForm) {
       newsForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        var emailInput = document.getElementById('newsletter-email');
-        var email = (emailInput.value || '').trim().toLowerCase();
+        var email = (document.getElementById('newsletter-email').value || '').trim().toLowerCase();
         if (!email) return;
         window.ShopDL.push({
           event: 'newsletter_signup',
           form_id: 'newsletter-form',
-          user_email_domain: email.split('@')[1] || '',
           user_data: { email: email }
         });
         document.getElementById('newsletter-feedback').innerHTML =
-          '<div class="notice notice-success">Subscribed! Check <code>newsletter_signup</code> in GTM Preview or DataLayer Log.</div>';
+          '<div class="notice notice-success">Thanks for subscribing! Check your inbox for 10% off your first order.</div>';
         newsForm.reset();
-        window.ShopUI.showToast('Newsletter signup tracked!');
+        window.ShopUI.showToast('Welcome to the NovaGear newsletter!');
       });
     }
 
-    // Inquiry / Contact form
     var contactForm = document.getElementById('contact-form');
     if (contactForm) {
       contactForm.addEventListener('submit', function (e) {
@@ -91,12 +94,11 @@
           user_data: { email: email }
         });
         document.getElementById('contact-feedback').innerHTML =
-          '<div class="notice notice-success">Inquiry sent (demo). Event <code>generate_lead</code> pushed to dataLayer!</div>';
+          '<div class="notice notice-success">Message received! Our support team will reply within 1 business day.</div>';
         contactForm.reset();
       });
     }
 
-    // FAQ accordions
     document.querySelectorAll('.faq-trigger').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var item = btn.closest('.faq-item');
@@ -110,19 +112,6 @@
         }
       });
     });
-
-    // Mock video engagement button
-    var videoBtn = document.getElementById('demo-video-btn');
-    if (videoBtn) {
-      videoBtn.addEventListener('click', function () {
-        window.ShopDL.push({
-          event: 'video_start_custom',
-          video_title: 'NovaGear Brand Showcase',
-          video_duration: 60
-        });
-        window.ShopUI.showToast('Fired video_start_custom event!');
-      });
-    }
   }
 
   function initCatalogPage() {
@@ -144,7 +133,7 @@
       if (sort === 'price_desc') list.sort(function (a, b) { return b.price - a.price; });
 
       if (!list.length) {
-        grid.innerHTML = '<div class="empty-state card" style="grid-column:1/-1;"><h3>No matching products</h3><p>Try clearing your search or switching categories.</p></div>';
+        grid.innerHTML = '<div class="empty-state card" style="grid-column:1/-1;"><h3>No products found</h3><p>Try clearing your search or choosing another category.</p></div>';
         return;
       }
       grid.innerHTML = list.map(function (p, i) { return buildProductCard(p, 'Catalog', i); }).join('');
@@ -240,8 +229,7 @@
 
   function initCartPage() {
     window.ShopDL.pushPageContext({ pageType: 'cart', pageCategory: 'checkout_funnel' });
-    var totals = window.ShopStore.getTotals();
-    window.ShopDL.viewCart(totals);
+    window.ShopDL.viewCart(window.ShopStore.getTotals());
 
     function render() {
       var wrap = document.getElementById('cart-content');
@@ -250,15 +238,15 @@
         wrap.innerHTML =
           '<div class="card empty-state">' +
             '<h2>Your cart is empty</h2>' +
-            '<p style="color:var(--text-muted);margin-bottom:20px;">Add any of the 5 demo products to practice Cart, Checkout, and Purchase tracking.</p>' +
-            '<a href="products.html" class="btn btn-primary">Browse 5 Products</a>' +
+            '<p style="color:var(--text-muted);margin-bottom:20px;">Explore our latest footwear, audio, wearables, and everyday carry gear.</p>' +
+            '<a href="products.html" class="btn btn-primary">Continue Shopping</a>' +
           '</div>';
         return;
       }
 
       var rows = t.items.map(function (item) {
         return '<tr>' +
-          '<td><strong><a href="' + item.product.url + '">' + item.product.name + '</a></strong><div style="font-size:0.8rem;color:var(--text-light);">' + item.product.id + ' &bull; ' + item.product.category + '</div></td>' +
+          '<td><strong><a href="' + item.product.url + '">' + item.product.name + '</a></strong><div style="font-size:0.82rem;color:var(--text-light);">' + item.product.variant + '</div></td>' +
           '<td>' + window.ShopStore.formatMoney(item.product.price) + '</td>' +
           '<td>' +
             '<div class="qty-control">' +
@@ -277,7 +265,7 @@
           '<div class="card">' +
             '<div class="table-wrap">' +
               '<table>' +
-                '<thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Line Total</th><th></th></tr></thead>' +
+                '<thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>' +
                 '<tbody>' + rows + '</tbody>' +
               '</table>' +
             '</div>' +
@@ -289,23 +277,22 @@
           '<div class="card">' +
             '<h3 style="margin-top:0;">Order Summary</h3>' +
             '<form id="coupon-form" class="form-group">' +
-              '<label for="coupon-input">Promo Code (try <code>SAVE10</code> or <code>WELCOME20</code>)</label>' +
+              '<label for="coupon-input">Promo Code</label>' +
               '<div class="form-inline">' +
-                '<input id="coupon-input" class="input" type="text" placeholder="Enter code" value="' + t.couponCode + '" />' +
+                '<input id="coupon-input" class="input" type="text" placeholder="Enter promo code" value="' + t.couponCode + '" />' +
                 '<button type="submit" class="btn btn-secondary btn-sm">Apply</button>' +
               '</div>' +
-              '<div id="coupon-msg" class="form-hint"></div>' +
+              '<div id="coupon-msg" class="form-hint">Have a code? Enter SAVE10 or WELCOME20.</div>' +
             '</form>' +
             '<div class="summary-row"><span>Subtotal (' + t.itemCount + ' items)</span><span id="cart-subtotal">' + window.ShopStore.formatMoney(t.subtotal) + '</span></div>' +
             (t.discount > 0 ? '<div class="summary-row" style="color:var(--success);"><span>Discount (' + t.couponCode + ')</span><span>-' + window.ShopStore.formatMoney(t.discount) + '</span></div>' : '') +
-            '<div class="summary-row"><span>Estimated Shipping</span><span>' + (t.shipping === 0 ? 'FREE' : window.ShopStore.formatMoney(t.shipping)) + '</span></div>' +
-            '<div class="summary-row"><span>Estimated Tax (8%)</span><span>' + window.ShopStore.formatMoney(t.tax) + '</span></div>' +
+            '<div class="summary-row"><span>Shipping</span><span>' + (t.shipping === 0 ? 'FREE' : window.ShopStore.formatMoney(t.shipping)) + '</span></div>' +
+            '<div class="summary-row"><span>Estimated Tax</span><span>' + window.ShopStore.formatMoney(t.tax) + '</span></div>' +
             '<div class="summary-row total"><span>Total</span><span class="cart-total-value" id="cart-total">' + window.ShopStore.formatMoney(t.total) + '</span></div>' +
             '<a href="checkout.html" class="btn btn-primary btn-lg btn-block" id="proceed-to-checkout-btn" style="margin-top:18px;">Proceed to Checkout &rarr;</a>' +
           '</div>' +
         '</div>';
 
-      // Events
       wrap.querySelectorAll('[data-cart-dec]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var id = btn.getAttribute('data-cart-dec');
@@ -368,20 +355,18 @@
     if (!t.items.length) {
       document.getElementById('checkout-content').innerHTML =
         '<div class="card empty-state">' +
-          '<h2>No items in your cart yet</h2>' +
-          '<p style="color:var(--text-muted);margin-bottom:20px;">Add a product first so <code>begin_checkout</code> and <code>purchase</code> carry real item data.</p>' +
-          '<a href="products.html" class="btn btn-primary">Shop Products</a>' +
+          '<h2>Your cart is empty</h2>' +
+          '<p style="color:var(--text-muted);margin-bottom:20px;">Add items to your cart before proceeding to checkout.</p>' +
+          '<a href="products.html" class="btn btn-primary">Shop Now</a>' +
         '</div>';
       return;
     }
 
     window.ShopDL.beginCheckout(t);
 
-    // Populate summary
-    var itemsHtml = t.items.map(function (i) {
+    document.getElementById('checkout-summary-items').innerHTML = t.items.map(function (i) {
       return '<div class="summary-row"><span>' + i.quantity + ' × ' + i.product.name + '</span><span>' + window.ShopStore.formatMoney(i.lineTotal) + '</span></div>';
     }).join('');
-    document.getElementById('checkout-summary-items').innerHTML = itemsHtml;
     document.getElementById('co-subtotal').textContent = window.ShopStore.formatMoney(t.subtotal);
     document.getElementById('co-discount').textContent = '-' + window.ShopStore.formatMoney(t.discount);
     document.getElementById('co-discount-row').style.display = t.discount > 0 ? 'flex' : 'none';
@@ -396,11 +381,10 @@
       });
     }
 
-    var form = document.getElementById('checkout-form');
-    form.addEventListener('submit', function (e) {
+    document.getElementById('checkout-form').addEventListener('submit', function (e) {
       e.preventDefault();
       var latestTotals = window.ShopStore.getTotals();
-      var txId = 'ORD-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
+      var txId = 'NG-' + new Date().getFullYear() + '-' + Math.floor(100000 + Math.random() * 900000);
       var paymentType = document.getElementById('payment-method').value;
 
       var userData = {
@@ -467,24 +451,21 @@
       container.innerHTML =
         '<div class="card empty-state">' +
           '<h2>No recent order found</h2>' +
-          '<p style="color:var(--text-muted);margin-bottom:20px;">Complete the dummy checkout flow to generate a real <code>purchase</code> event with a unique <code>transaction_id</code>.</p>' +
-          '<a href="products.html" class="btn btn-primary">Start a Test Order</a>' +
+          '<p style="color:var(--text-muted);margin-bottom:20px;">Browse our products and place an order to see your confirmation here.</p>' +
+          '<a href="products.html" class="btn btn-primary">Shop Collection</a>' +
         '</div>';
       return;
     }
 
-    // Prevent duplicate purchase pushes on refresh in the same session if desired,
-    // while keeping a manual re-fire button for GTM testing.
     var firedKey = 'novagear_fired_' + order.transactionId;
-    var alreadyFired = sessionStorage.getItem(firedKey) === '1';
-    if (!alreadyFired) {
+    if (sessionStorage.getItem(firedKey) !== '1') {
       window.ShopDL.purchase(order);
       sessionStorage.setItem(firedKey, '1');
     }
 
     var itemRows = order.items.map(function (i) {
       return '<tr>' +
-        '<td><strong>' + i.name + '</strong><div style="font-size:0.8rem;color:var(--text-light);">' + i.id + ' &bull; ' + i.category + '</div></td>' +
+        '<td><strong>' + i.name + '</strong><div style="font-size:0.82rem;color:var(--text-light);">' + i.variant + '</div></td>' +
         '<td>' + i.quantity + '</td>' +
         '<td>' + window.ShopStore.formatMoney(i.price) + '</td>' +
         '<td><strong>' + window.ShopStore.formatMoney(i.lineTotal) + '</strong></td>' +
@@ -494,43 +475,37 @@
     container.innerHTML =
       '<div class="thank-you-banner">' +
         '<div class="checkmark-circle">&#10003;</div>' +
-        '<h1 style="margin:0 0 6px;">Thank you for your test order!</h1>' +
-        '<p style="color:var(--text-muted);margin:0;">Order ID: <strong id="order-id-display">' + order.transactionId + '</strong> &bull; Total: <strong id="order-total-display">' + window.ShopStore.formatMoney(order.total) + '</strong></p>' +
-        (alreadyFired ? '<p class="form-hint" style="margin-top:8px;">Refresh guard active: <code>purchase</code> already fired once for this order. Use the button below to re-fire during GTM testing.</p>' : '') +
-        '<div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
-          '<button type="button" class="btn btn-secondary btn-sm" id="refire-purchase-btn">Re-fire purchase event</button>' +
-          '<a href="products.html" class="btn btn-primary btn-sm">Place Another Test Order</a>' +
+        '<h1 style="margin:0 0 8px;">Thank you for your order, ' + (order.userData.address.first_name || 'valued customer') + '!</h1>' +
+        '<p style="color:var(--text-muted);margin:0;">Order <strong id="order-id-display">' + order.transactionId + '</strong> is confirmed. A receipt has been sent to <strong>' + order.userData.email + '</strong>.</p>' +
+        '<div style="margin-top:20px;">' +
+          '<a href="products.html" class="btn btn-primary">Continue Shopping</a>' +
         '</div>' +
       '</div>' +
       '<div class="checkout-grid">' +
         '<div class="card">' +
-          '<h3 style="margin-top:0;">Items Ordered</h3>' +
+          '<h3 style="margin-top:0;">Order Details</h3>' +
           '<div class="table-wrap"><table><thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>' + itemRows + '</tbody></table></div>' +
           '<div style="margin-top:18px;max-width:340px;margin-left:auto;">' +
             '<div class="summary-row"><span>Subtotal</span><span>' + window.ShopStore.formatMoney(order.subtotal) + '</span></div>' +
             (order.discount > 0 ? '<div class="summary-row" style="color:var(--success);"><span>Discount (' + order.couponCode + ')</span><span>-' + window.ShopStore.formatMoney(order.discount) + '</span></div>' : '') +
             '<div class="summary-row"><span>Shipping (' + order.shippingTier + ')</span><span>' + (order.shipping === 0 ? 'FREE' : window.ShopStore.formatMoney(order.shipping)) + '</span></div>' +
             '<div class="summary-row"><span>Tax</span><span>' + window.ShopStore.formatMoney(order.tax) + '</span></div>' +
-            '<div class="summary-row total"><span>Order Total</span><span>' + window.ShopStore.formatMoney(order.total) + '</span></div>' +
+            '<div class="summary-row total"><span>Total Paid</span><span id="order-total-display">' + window.ShopStore.formatMoney(order.total) + '</span></div>' +
           '</div>' +
         '</div>' +
         '<div class="card">' +
-          '<h3 style="margin-top:0;">Enhanced Conversions / Meta User Data</h3>' +
-          '<p class="form-hint" style="margin-bottom:10px;">Pushed in <code>user_data</code> for Google Ads Enhanced Conversions &amp; Meta Advanced Matching:</p>' +
-          '<pre>' + JSON.stringify(order.userData, null, 2) + '</pre>' +
-          '<h4 style="margin-top:18px;margin-bottom:6px;">Click IDs Captured</h4>' +
-          '<p class="form-hint"><code>gclid</code>: ' + (window.ShopStore.getGclid() || 'none (test with ?gclid=TEST123)') + '<br/><code>fbclid</code>: ' + (window.ShopStore.getFbclid() || 'none') + '</p>' +
+          '<h3 style="margin-top:0;">Shipping To</h3>' +
+          '<p style="margin:0 0 18px;color:var(--text-muted);">' +
+            '<strong>' + order.userData.address.first_name + ' ' + order.userData.address.last_name + '</strong><br/>' +
+            order.userData.address.street + '<br/>' +
+            order.userData.address.city + ', ' + order.userData.address.region + ' ' + order.userData.address.postal_code + '<br/>' +
+            order.userData.address.country + '<br/>' +
+            order.userData.phone_number +
+          '</p>' +
+          '<h4 style="margin:0 0 6px;">Estimated Delivery</h4>' +
+          '<p style="margin:0;color:var(--text-muted);">3&ndash;5 business days via ' + order.shippingTier + '.</p>' +
         '</div>' +
       '</div>';
-
-    document.getElementById('refire-purchase-btn').addEventListener('click', function () {
-      window.ShopDL.purchase(order);
-      window.ShopUI.showToast('Re-fired purchase event for ' + order.transactionId);
-    });
-  }
-
-  function initGuidePage() {
-    window.ShopDL.pushPageContext({ pageType: 'guide', pageCategory: 'documentation' });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -541,6 +516,5 @@
     if (pageType === 'cart') initCartPage();
     if (pageType === 'checkout') initCheckoutPage();
     if (pageType === 'thank_you') initThankYouPage();
-    if (pageType === 'guide') initGuidePage();
   });
 })();

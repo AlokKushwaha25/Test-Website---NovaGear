@@ -3,23 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaGear | Demo E-Commerce Store for GTM, GA4, Google Ads &amp; Meta</title>
-  <meta name="description" content="A realistic dummy online store with 5 products, cart, checkout, and thank-you flow designed for practicing Google Tag Manager, GA4, Google Ads, and Meta Pixel." />
+  <title>NovaGear | Modern Everyday Tech &amp; Performance Gear</title>
+  <meta name="description" content="Shop NovaGear for lightweight running shoes, active noise-canceling headphones, GPS smart watches, weatherproof backpacks, and portable LED lighting." />
   <meta name="robots" content="index, follow" />
-  <!-- Open Graph / Meta Tags (inspect with Meta Tags browser extension) -->
-  <meta property="og:site_name" content="NovaGear Demo Store" />
+  <meta property="og:site_name" content="NovaGear" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="NovaGear | Demo Store for GTM, GA4 &amp; Ads Practice" />
-  <meta property="og:description" content="Practice GTM triggers, variables, dataLayer.push(), GA4 ecommerce, Google Ads conversions, and Meta Pixel." />
+  <meta property="og:title" content="NovaGear | Modern Everyday Tech &amp; Performance Gear" />
+  <meta property="og:description" content="Thoughtfully engineered gear for runners, creators, and commuters. Free express shipping on orders over $150." />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="NovaGear Demo Store" />
-  <meta name="twitter:description" content="Static dummy e-commerce sandbox built for tracking &amp; analytics learning." />
+  <meta name="twitter:title" content="NovaGear" />
+  <meta name="twitter:description" content="Modern everyday tech and performance gear built to move with you." />
 
   <script>window.dataLayer = window.dataLayer || [];</script>
-  <!-- =====================================================================
-       GOOGLE TAG MANAGER (HEAD)
-       Replace GTM-XXXXXXX with your real Container ID from tagmanager.google.com
-       =====================================================================
+  <!-- Google Tag Manager (replace GTM-XXXXXXX and uncomment)
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
   j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -30,9 +26,7 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body data-page-type="home" data-base="">
-  <!-- =====================================================================
-       GOOGLE TAG MANAGER (NOSCRIPT) - Paste right after <body>
-       =====================================================================
+  <!-- Google Tag Manager (noscript)
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   -->
@@ -40,171 +34,162 @@
   <div id="site-header"></div>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="pill">Tracking Sandbox &bull; 33 GTM Topics Ready</span>
-          <h1>Modern gear store built for learning GTM, GA4 &amp; Ads tracking.</h1>
-          <p>Browse 5 realistic products, test add-to-cart, apply promo codes, complete checkout with Enhanced Conversions fields, and inspect every <code>dataLayer.push()</code> event live.</p>
+          <span class="pill">New 2027 Collection</span>
+          <h1>Everyday gear engineered to move with you.</h1>
+          <p>Precision-crafted footwear, studio-grade audio, smart wearables, and weatherproof carry essentials designed for life in motion.</p>
           <div class="hero-actions">
-            <a href="products.html" class="btn btn-primary btn-lg" id="hero-shop-btn" data-cta="hero_shop_now">Shop 5 Products</a>
-            <a href="tracking-guide.html" class="btn btn-secondary btn-lg" id="hero-guide-btn" data-cta="hero_gtm_lab">Open 33-Topic GTM Lab</a>
+            <a href="products.html" class="btn btn-primary btn-lg" id="hero-shop-btn">Shop Collection</a>
+            <a href="products/nimbus-anc-headphones.html" class="btn btn-secondary btn-lg" id="hero-feature-btn">Explore Nimbus ANC</a>
           </div>
         </div>
-        <div class="hero-card">
-          <h3>What's Pre-Wired on This Site?</h3>
-          <ul>
-            <li><strong>5 Dedicated Product Pages</strong> with GA4 <code>view_item</code> &amp; Meta <code>ViewContent</code> data</li>
-            <li><strong>Cart, Checkout &amp; Thank You</strong> funnel with unique <code>transaction_id</code></li>
-            <li><strong>Enhanced Conversions</strong> <code>user_data</code> fields &amp; <code>gclid</code> capture</li>
-            <li><strong>Forms, Downloads, FAQ &amp; Outbound Links</strong> for Level 2 trigger practice</li>
-            <li><strong>Live DataLayer Log Drawer</strong> in the bottom-right corner of every page</li>
-          </ul>
+        <div class="hero-spotlight">
+          <div class="hero-spotlight-media" id="hero-spotlight-media"></div>
+          <span class="pill" style="background:rgba(255,255,255,0.14);color:#e0e7ff;">Best Seller</span>
+          <h3>Nimbus ANC Headphones</h3>
+          <p>Adaptive noise cancellation with 42-hour battery life and spatial audio.</p>
+          <div class="hero-spotlight-footer">
+            <span class="price">$249.00</span>
+            <a href="products/nimbus-anc-headphones.html" class="btn btn-primary btn-sm">View Product &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Featured 5 Products -->
-    <section class="section section-alt" id="featured-products">
+    <!-- Trust strip -->
+    <section class="section" style="padding-top:24px;padding-bottom:32px;">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">&#9992;</div>
+          <h3>Free Shipping</h3>
+          <p>Complimentary express shipping on all orders over $150.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">&#128737;</div>
+          <h3>Up to 5-Year Warranty</h3>
+          <p>Every NovaGear product is backed by our hassle-free warranty.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">&#8635;</div>
+          <h3>30-Day Returns</h3>
+          <p>Try it at home or on the road. Return unused items anytime.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">&#9733;</div>
+          <h3>4.8 / 5 Rating</h3>
+          <p>Trusted by thousands of runners, travelers, and creators.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section section-alt" id="collection">
       <div class="container">
         <div class="section-header">
           <div>
-            <h2>All 5 Demo Products</h2>
-            <p>Click any product to visit its dedicated page, or hit Add to Cart to fire <code>add_to_cart</code>.</p>
+            <h2>Featured Collection</h2>
+            <p>Our five signature essentials across Footwear, Audio, Wearables, and Accessories.</p>
           </div>
-          <a href="products.html" class="btn btn-secondary btn-sm">Open Catalog &amp; Filters &rarr;</a>
+          <a href="products.html" class="btn btn-secondary btn-sm">View All Products &rarr;</a>
         </div>
         <div class="product-grid" id="featured-products-grid"></div>
-        <div class="scroll-marker">Scroll Depth Marker &mdash; ~35% down homepage</div>
       </div>
     </section>
 
-    <!-- Engagement & Practice Strip -->
+    <!-- Seasonal Promo Banner -->
     <section class="section">
       <div class="container">
-        <div class="section-header">
+        <div class="promo-banner">
           <div>
-            <h2>Level 2 &amp; 3 Tracking Test Zone</h2>
-            <p>Every element below is designed to help you practice a specific GTM trigger or variable.</p>
+            <h2>Save 10% on your first order</h2>
+            <p>Use code <strong style="color:#fff;">SAVE10</strong> at checkout, or take $20 off with <strong style="color:#fff;">WELCOME20</strong>. Plus download our full 2027 catalog and size guide below.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="products.html" class="btn btn-secondary btn-lg">Shop Now</a>
+            <a href="downloads/novagear-catalog.pdf" download data-file-type="pdf" class="btn btn-primary btn-lg" style="background:rgba(255,255,255,0.18);border-color:rgba(255,255,255,0.35);">Download Catalog (PDF)</a>
           </div>
         </div>
-        <div class="grid-3">
-          <div class="card">
-            <span class="pill pill-warning">File Downloads</span>
-            <h3 style="margin:12px 0 8px;">Downloadable Test Files</h3>
-            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">Test built-in File Download triggers (<code>.pdf</code>, <code>.csv</code>, <code>.txt</code>) in GA4 Enhanced Measurement or GTM Link Click triggers.</p>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <a href="downloads/novagear-catalog.pdf" download data-file-type="pdf" class="btn btn-secondary btn-sm">Download Catalog (.pdf)</a>
-              <a href="downloads/novagear-size-guide.csv" download data-file-type="csv" class="btn btn-secondary btn-sm">Download Size Guide (.csv)</a>
-              <a href="downloads/warranty-info.txt" download data-file-type="txt" class="btn btn-secondary btn-sm">Download Warranty (.txt)</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <span class="pill">Outbound &amp; Cross-Domain</span>
-            <h3 style="margin:12px 0 8px;">External Link Targets</h3>
-            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">Practice Outbound Link Click triggers and Cross-Domain Linker configuration with real external destinations.</p>
-            <div style="display:flex;flex-direction:column;gap:8px;">
-              <a href="https://tagmanager.google.com/" target="_blank" rel="noopener" data-outbound="gtm" class="btn btn-secondary btn-sm">Open Google Tag Manager &nearr;</a>
-              <a href="https://analytics.google.com/" target="_blank" rel="noopener" data-outbound="ga4" class="btn btn-secondary btn-sm">Open Google Analytics 4 &nearr;</a>
-              <a href="https://example.org/?partner=novagear" target="_blank" rel="noopener" data-outbound="cross_domain_partner" class="btn btn-secondary btn-sm">Cross-Domain Partner Link &nearr;</a>
-            </div>
-          </div>
-
-          <div class="card">
-            <span class="pill pill-success">Custom Events</span>
-            <h3 style="margin:12px 0 8px;">Interactive Event Trigger</h3>
-            <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">Simulate a video play interaction to practice firing a custom GA4 event from a Data Layer Custom Event trigger.</p>
-            <button type="button" class="btn btn-primary btn-sm btn-block" id="demo-video-btn">Simulate Video Play Event</button>
-            <p class="form-hint" style="margin-top:10px;">Pushes <code>event: "video_start_custom"</code> with title &amp; duration.</p>
-          </div>
-        </div>
-        <div class="scroll-marker">Scroll Depth Marker &mdash; ~55% down homepage</div>
       </div>
     </section>
 
-    <!-- Forms Section -->
-    <section class="section section-alt" id="forms-zone">
+    <!-- Newsletter & Contact Support -->
+    <section class="section section-alt" id="support">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <h2>Form Submission Tracking Zone</h2>
-            <p>Practice both GTM's Form Submission trigger and custom Data Layer event triggers (<code>newsletter_signup</code>, <code>generate_lead</code>).</p>
-          </div>
-        </div>
         <div class="grid-2">
           <div class="card">
-            <h3 style="margin-top:0;">Newsletter Signup Form</h3>
-            <p style="color:var(--text-muted);font-size:0.9rem;">Submits without reloading and pushes <code>newsletter_signup</code> + hashed-ready email into <code>user_data</code>.</p>
+            <span class="pill">Newsletter</span>
+            <h3 style="margin:12px 0 8px;font-size:1.35rem;">Get early access to new drops</h3>
+            <p style="color:var(--text-muted);font-size:0.93rem;">Join 25,000+ subscribers for product launches, training tips, and exclusive member offers.</p>
             <form id="newsletter-form">
               <div class="form-group">
                 <label for="newsletter-email">Email Address</label>
-                <input id="newsletter-email" name="email" type="email" class="input" placeholder="learner@example.com" required />
+                <input id="newsletter-email" name="email" type="email" class="input" placeholder="you@example.com" required />
               </div>
-              <button type="submit" class="btn btn-primary" id="newsletter-submit-btn">Subscribe to Updates</button>
+              <button type="submit" class="btn btn-primary" id="newsletter-submit-btn">Subscribe</button>
             </form>
             <div id="newsletter-feedback" style="margin-top:12px;"></div>
           </div>
 
           <div class="card">
-            <h3 style="margin-top:0;">Product Inquiry / Lead Form</h3>
-            <p style="color:var(--text-muted);font-size:0.9rem;">Ideal for testing Google Ads Lead conversions, LinkedIn Insight, or Meta Pixel <code>Lead</code> events.</p>
+            <span class="pill pill-success">Customer Support</span>
+            <h3 style="margin:12px 0 8px;font-size:1.35rem;">Need help with an order?</h3>
+            <p style="color:var(--text-muted);font-size:0.93rem;">Questions about sizing, bulk orders, or warranty coverage? Send us a message below.</p>
             <form id="contact-form">
               <div class="form-row">
                 <div class="form-group">
-                  <label for="contact-email">Work Email</label>
+                  <label for="contact-email">Email Address</label>
                   <input id="contact-email" name="contact_email" type="email" class="input" placeholder="you@company.com" required />
                 </div>
                 <div class="form-group">
-                  <label for="contact-topic">Topic</label>
+                  <label for="contact-topic">Subject</label>
                   <select id="contact-topic" name="topic" class="select">
-                    <option value="Bulk Order">Bulk Order</option>
-                    <option value="Product Specs">Product Specs</option>
-                    <option value="Warranty Question">Warranty Question</option>
-                    <option value="Partnership">Partnership</option>
+                    <option value="Order Support">Order Support</option>
+                    <option value="Product Question">Product Question</option>
+                    <option value="Warranty Claim">Warranty Claim</option>
+                    <option value="Bulk / Corporate">Bulk / Corporate</option>
                   </select>
                 </div>
               </div>
               <div class="form-group">
                 <label for="contact-message">Message</label>
-                <textarea id="contact-message" name="message" class="textarea" rows="2" placeholder="Ask a test question..."></textarea>
+                <textarea id="contact-message" name="message" class="textarea" rows="2" placeholder="How can we help?"></textarea>
               </div>
-              <button type="submit" class="btn btn-success" id="contact-submit-btn">Send Lead Inquiry</button>
+              <button type="submit" class="btn btn-success" id="contact-submit-btn">Send Message</button>
             </form>
             <div id="contact-feedback" style="margin-top:12px;"></div>
           </div>
         </div>
-        <div class="scroll-marker">Scroll Depth Marker &mdash; ~75% down homepage</div>
       </div>
     </section>
 
-    <!-- FAQ Accordion -->
+    <!-- FAQ -->
     <section class="section" id="faq">
       <div class="container">
         <div class="section-header">
           <div>
             <h2>Frequently Asked Questions</h2>
-            <p>Each FAQ click fires <code>faq_toggle</code> &mdash; great for practicing Click Text &amp; Custom Event variables.</p>
+            <p>Everything you need to know about shipping, returns, and product care.</p>
           </div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-trigger">How do I connect my real Google Tag Manager container? <span>+</span></button>
-          <div class="faq-panel">Open the HTML files and uncomment the GTM <code>&lt;script&gt;</code> block in <code>&lt;head&gt;</code> and <code>&lt;noscript&gt;</code> right after <code>&lt;body&gt;</code>, replacing <code>GTM-XXXXXXX</code> with your own Container ID.</div>
+          <button type="button" class="faq-trigger">How fast is shipping? <span>+</span></button>
+          <div class="faq-panel">Orders placed before 2 PM ship the same business day. Standard delivery takes 3&ndash;5 business days and is free on orders over $150.</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-trigger">Can I test Google Ads Enhanced Conversions &amp; Meta Pixel Helper? <span>+</span></button>
-          <div class="faq-panel">Yes! Complete the Checkout page with a dummy email/phone (e.g. <code>test@example.com</code>). The Thank You page exposes normalized <code>user_data</code>, unique <code>transaction_id</code>, <code>value</code>, <code>currency</code>, and <code>content_ids</code> in <code>window.dataLayer</code>.</div>
+          <button type="button" class="faq-trigger">What is your return policy? <span>+</span></button>
+          <div class="faq-panel">We offer 30-day hassle-free returns on all unused items in original packaging. Exchanges for another size or color are always free.</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-trigger">How should I host this dummy website for free? <span>+</span></button>
-          <div class="faq-panel">Because this site is 100% static HTML/CSS/JS, you can host it free in under 2 minutes on Netlify Drop, GitHub Pages, or Vercel. See <code>README.md</code> for step-by-step instructions.</div>
+          <button type="button" class="faq-trigger">Do your products include a warranty? <span>+</span></button>
+          <div class="faq-panel">Yes &mdash; Footwear, Audio, and Lighting include a 2-year warranty, Wearables include a 1-year warranty, and Backpacks carry a 5-year warranty.</div>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-trigger">Will any real money be charged at checkout? <span>+</span></button>
-          <div class="faq-panel">No! All payments, orders, coupons (<code>SAVE10</code>, <code>WELCOME20</code>), and customer data stay strictly inside your browser's localStorage/sessionStorage.</div>
+          <button type="button" class="faq-trigger">Where can I download product specs and size guides? <span>+</span></button>
+          <div class="faq-panel">You can download our <a href="downloads/novagear-catalog.pdf" download data-file-type="pdf">Product Catalog (PDF)</a>, <a href="downloads/novagear-size-guide.csv" download data-file-type="csv">Size &amp; Spec Sheet (CSV)</a>, and <a href="downloads/warranty-info.txt" download data-file-type="txt">Warranty Policy</a> anytime from the Resources section in the footer.</div>
         </div>
-        <div class="scroll-marker">Scroll Depth Marker &mdash; ~90% down homepage</div>
       </div>
     </section>
   </main>
