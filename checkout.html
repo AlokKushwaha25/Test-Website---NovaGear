@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | NovaGear Demo Store</title>
+  <meta name="description" content="Dummy checkout page with contact, shipping, and payment fields for practicing GA4 begin_checkout and Google Ads Enhanced Conversions." />
+  <meta property="og:site_name" content="NovaGear Demo Store" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Checkout | NovaGear Demo Store" />
+  <meta property="og:description" content="Complete a dummy order to fire add_shipping_info, add_payment_info, and purchase." />
+
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GOOGLE TAG MANAGER (HEAD) - Replace GTM-XXXXXXX
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  -->
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-type="checkout" data-base="">
+  <!-- GOOGLE TAG MANAGER (NOSCRIPT)
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  -->
+
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div class="breadcrumbs"><a href="index.html">Home</a> &rsaquo; <a href="cart.html">Cart</a> &rsaquo; Checkout</div>
+      <div class="steps-bar">
+        <span class="step-chip done">&#10003; 1. Cart</span>
+        <span class="step-chip active">2. Checkout</span>
+        <span class="step-chip">3. Thank You</span>
+      </div>
+      <h1 style="margin:0 0 8px;">Checkout (Demo)</h1>
+      <p style="color:var(--text-muted);margin:0 0 24px;">Fires <code>begin_checkout</code> on load. Submitting sends dummy <code>user_data</code> to the Thank You page for Enhanced Conversions &amp; Meta Advanced Matching.</p>
+
+      <div id="checkout-content">
+        <div class="checkout-grid">
+          <form class="card" id="checkout-form">
+            <h3 style="margin-top:0;">Contact Information (Enhanced Conversions Fields)</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="co-email">Email Address</label>
+                <input id="co-email" type="email" class="input" value="demo.buyer@example.com" required />
+              </div>
+              <div class="form-group">
+                <label for="co-phone">Phone (E.164 format recommended)</label>
+                <input id="co-phone" type="tel" class="input" value="+14155550199" required />
+              </div>
+            </div>
+
+            <h3>Shipping Address</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="co-first-name">First Name</label>
+                <input id="co-first-name" type="text" class="input" value="Alex" required />
+              </div>
+              <div class="form-group">
+                <label for="co-last-name">Last Name</label>
+                <input id="co-last-name" type="text" class="input" value="Morgan" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="co-street">Street Address</label>
+              <input id="co-street" type="text" class="input" value="742 Market Street" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="co-city">City</label>
+                <input id="co-city" type="text" class="input" value="San Francisco" required />
+              </div>
+              <div class="form-group">
+                <label for="co-state">State / Region</label>
+                <input id="co-state" type="text" class="input" value="CA" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="co-zip">Postal Code</label>
+                <input id="co-zip" type="text" class="input" value="94103" required />
+              </div>
+              <div class="form-group">
+                <label for="co-country">Country Code</label>
+                <input id="co-country" type="text" class="input" value="US" maxlength="2" required />
+              </div>
+            </div>
+
+            <h3>Shipping &amp; Payment (Mock)</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="shipping-method">Shipping Tier</label>
+                <select id="shipping-method" class="select">
+                  <option value="Standard Ground">Standard Ground</option>
+                  <option value="Express Air">Express Air</option>
+                  <option value="Next-Day Priority">Next-Day Priority</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="payment-method">Payment Method</label>
+                <select id="payment-method" class="select">
+                  <option value="Credit Card (Demo)">Credit Card (Demo)</option>
+                  <option value="UPI / Wallet (Demo)">UPI / Wallet (Demo)</option>
+                  <option value="Cash on Delivery (Demo)">Cash on Delivery (Demo)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="notice notice-warning">No real payment is taken. Clicking <strong>Place Test Order</strong> generates a unique Order ID and redirects to <code>thank-you.html</code>.</div>
+            <button type="submit" class="btn btn-success btn-lg btn-block" id="place-order-btn">Place Test Order &rarr;</button>
+          </form>
+
+          <aside class="card">
+            <h3 style="margin-top:0;">Order Summary</h3>
+            <div id="checkout-summary-items"></div>
+            <div class="summary-row" style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;">
+              <span>Subtotal</span><span id="co-subtotal">$0.00</span>
+            </div>
+            <div class="summary-row" id="co-discount-row" style="display:none;color:var(--success);">
+              <span>Discount</span><span id="co-discount">-$0.00</span>
+            </div>
+            <div class="summary-row"><span>Shipping</span><span id="co-shipping">$0.00</span></div>
+            <div class="summary-row"><span>Tax (8%)</span><span id="co-tax">$0.00</span></div>
+            <div class="summary-row total"><span>Total</span><span id="co-total">$0.00</span></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/datalayer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

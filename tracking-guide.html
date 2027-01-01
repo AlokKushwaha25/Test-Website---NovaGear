@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>33-Topic GTM Practice Lab | NovaGear Demo Store</title>
+  <meta name="description" content="Complete roadmap mapping all 33 GTM, GA4, Google Ads, Meta Pixel, LinkedIn, Floodlight, and UET topics to exact test actions on NovaGear." />
+  <meta property="og:site_name" content="NovaGear Demo Store" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="33-Topic GTM Practice Lab | NovaGear" />
+  <meta property="og:description" content="Interactive checklist connecting every GTM learning topic to live events on this dummy store." />
+
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GOOGLE TAG MANAGER (HEAD) - Replace GTM-XXXXXXX
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  -->
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-type="guide" data-base="">
+  <!-- GOOGLE TAG MANAGER (NOSCRIPT)
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  -->
+
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div class="breadcrumbs"><a href="index.html">Home</a> &rsaquo; GTM Lab (33 Topics)</div>
+      <h1 style="margin:8px 0 6px;">GTM, GA4, Google Ads &amp; Meta Practice Lab</h1>
+      <p style="color:var(--text-muted);max-width:780px;margin:0 0 28px;">Every topic from your 4-level study plan is mapped directly to pages, buttons, DOM elements, and <code>dataLayer.push()</code> events on this dummy website.</p>
+
+      <!-- Level 1 -->
+      <div class="card" style="margin-bottom:24px;">
+        <h2 style="margin-top:0;">Level 1: GTM Foundations (Topics 1&ndash;7)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Topic</th><th>Importance</th><th>How to Practice on NovaGear</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Introduction to GTM</td><td><span class="pill">Essential</span></td><td>Inspect the commented GTM snippet in <code>index.html</code> <code>&lt;head&gt;</code> and <code>&lt;body&gt;</code>.</td></tr>
+              <tr><td>2</td><td>Account, Container &amp; Workspace</td><td><span class="pill">Essential</span></td><td>Create a Web container in GTM, copy <code>GTM-XXXXXXX</code> into all HTML files.</td></tr>
+              <tr><td>3</td><td>Tags</td><td><span class="pill">Essential</span></td><td>Add a GA4 Google Tag, GA4 Event tags, Google Ads Conversion, and Meta Pixel Base Code.</td></tr>
+              <tr><td>4</td><td>Triggers</td><td><span class="pill">Essential</span></td><td>Build triggers for Page View, Click, Form Submission, Scroll Depth, and Custom Events.</td></tr>
+              <tr><td>5</td><td>Variables (Built-in &amp; User-defined)</td><td><span class="pill">Essential</span></td><td>Enable built-in Click/Page/Form variables, then add Data Layer &amp; Constant variables.</td></tr>
+              <tr><td>6</td><td>Preview Mode &amp; Debugging</td><td><span class="pill">Essential</span></td><td>Use GTM Tag Assistant Preview alongside the bottom-right <strong>DataLayer Log</strong> button.</td></tr>
+              <tr><td>7</td><td>Publishing, Versions &amp; Workspaces</td><td><span class="pill pill-success">High</span></td><td>Publish v1 (GA4), then v2 (Google Ads), then v3 (Meta Pixel) with clear version notes.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Level 2 -->
+      <div class="card" style="margin-bottom:24px;">
+        <h2 style="margin-top:0;">Level 2: Practical Implementation (Topics 8&ndash;17)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Topic</th><th>Importance</th><th>Where to Test</th></tr></thead>
+            <tbody>
+              <tr><td>8</td><td>GA4 Configuration</td><td><span class="pill">Essential</span></td><td>Fire Google Tag (<code>G-XXXXXXXXXX</code>) on Initialization &ndash; All Pages.</td></tr>
+              <tr><td>9</td><td>GA4 Event Tracking</td><td><span class="pill">Essential</span></td><td>Send <code>view_item</code>, <code>add_to_cart</code>, <code>view_cart</code>, <code>begin_checkout</code>, <code>purchase</code>.</td></tr>
+              <tr><td>10</td><td>Click Tracking</td><td><span class="pill">Essential</span></td><td>Track <code>#hero-shop-btn</code>, <code>#pdp-add-to-cart</code>, <code>#proceed-to-checkout-btn</code>, and FAQ buttons.</td></tr>
+              <tr><td>11</td><td>Form Submission Tracking</td><td><span class="pill pill-success">High</span></td><td>Test <code>#newsletter-form</code>, <code>#contact-form</code> (Homepage) and <code>#checkout-form</code>.</td></tr>
+              <tr><td>12</td><td>Page View Tracking</td><td><span class="pill">Essential</span></td><td>Filter by Page Path: <code>/products/</code>, <code>/cart.html</code>, <code>/checkout.html</code>, <code>/thank-you.html</code>.</td></tr>
+              <tr><td>13</td><td>Scroll Tracking</td><td><span class="pill pill-success">High</span></td><td>Homepage has 35%, 55%, 75%, and 90% scroll markers built in.</td></tr>
+              <tr><td>14</td><td>Custom Events</td><td><span class="pill">Essential</span></td><td>Use Custom Event triggers: <code>newsletter_signup</code>, <code>generate_lead</code>, <code>faq_toggle</code>, <code>video_start_custom</code>, <code>coupon_applied</code>.</td></tr>
+              <tr><td>15</td><td>Cross-domain Tracking</td><td><span class="pill pill-success">High</span></td><td>Configure Linker domains in GA4 Google Tag &amp; click the partner link on Homepage.</td></tr>
+              <tr><td>16</td><td>File Download Tracking</td><td><span class="pill pill-warning">Medium</span></td><td>Click <code>.pdf</code>, <code>.csv</code>, or <code>.txt</code> download buttons on Homepage / Footer.</td></tr>
+              <tr><td>17</td><td>Outbound Link Tracking</td><td><span class="pill pill-success">High</span></td><td>Click footer links to GTM, GA4, Google Ads, and Meta Business Suite.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Level 3 -->
+      <div class="card" style="margin-bottom:24px;">
+        <h2 style="margin-top:0;">Level 3: Data Layer &amp; Advanced Variables (Topics 18&ndash;25)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Topic</th><th>Importance</th><th>Exact Keys &amp; Selectors Available</th></tr></thead>
+            <tbody>
+              <tr><td>18</td><td>Understanding the Data Layer</td><td><span class="pill">Essential</span></td><td><code>window.dataLayer</code> initialized before GTM on every page; inspect live drawer.</td></tr>
+              <tr><td>19</td><td><code>dataLayer.push()</code></td><td><span class="pill">Essential</span></td><td>All pushes clear <code>{ ecommerce: null }</code> before pushing fresh ecommerce payloads.</td></tr>
+              <tr><td>20</td><td>Data Layer Variables</td><td><span class="pill">Essential</span></td><td><code>page_type</code>, <code>ecommerce.value</code>, <code>ecommerce.currency</code>, <code>ecommerce.transaction_id</code>, <code>ecommerce.items</code>, <code>user_data.email</code>.</td></tr>
+              <tr><td>21</td><td>Custom JavaScript Variables</td><td><span class="pill pill-success">High</span></td><td>Write a JS variable reading <code>window.ShopStore.getTotals().itemCount</code> or calculating item IDs string.</td></tr>
+              <tr><td>22</td><td>Lookup Tables</td><td><span class="pill pill-success">High</span></td><td>Map <code>page_type</code> (<code>home</code>, <code>catalog</code>, <code>product_detail</code>, <code>cart</code>, <code>checkout</code>, <code>thank_you</code>) to friendly names or Meta events.</td></tr>
+              <tr><td>23</td><td>Regex Table Variables</td><td><span class="pill pill-warning">Medium</span></td><td>Match <code>/products/.*\.html</code> &rarr; <code>Product Page</code>; <code>SKU-10[1-3]</code> &rarr; <code>Core Tech</code>.</td></tr>
+              <tr><td>24</td><td>DOM Element Variables</td><td><span class="pill pill-warning">Medium</span></td><td>CSS selectors: <code>#product-price</code>, <code>#product-sku</code>, <code>#order-id-display</code>, <code>.cart-total-value</code>.</td></tr>
+              <tr><td>25</td><td>JavaScript &amp; GTM Integration</td><td><span class="pill pill-success">High</span></td><td>Inspect <code>js/datalayer.js</code> and <code>js/store.js</code> to see how app state triggers tracking cleanly.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Level 4 -->
+      <div class="card" style="margin-bottom:24px;">
+        <h2 style="margin-top:0;">Level 4: Marketing &amp; Advertising Pixels (Topics 26&ndash;33)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Topic</th><th>Importance</th><th>Trigger &amp; Parameter Mapping</th></tr></thead>
+            <tbody>
+              <tr><td>26</td><td>Google Ads Conversion Tracking</td><td><span class="pill">Essential</span></td><td>Trigger on Custom Event <code>purchase</code>. Map Conversion Value = <code>ecommerce.value</code>, Transaction ID = <code>ecommerce.transaction_id</code>, Currency = <code>ecommerce.currency</code>.</td></tr>
+              <tr><td>27</td><td>Google Ads Remarketing Tags</td><td><span class="pill pill-success">High</span></td><td>Send Dynamic Remarketing on <code>view_item</code>, <code>add_to_cart</code>, and <code>purchase</code> using <code>content_ids</code> and <code>ecommerce.value</code>.</td></tr>
+              <tr><td>28</td><td>Meta Pixel Implementation</td><td><span class="pill">Essential</span></td><td>Fire Base Code on All Pages, then map <code>ViewContent</code>, <code>AddToCart</code>, <code>InitiateCheckout</code>, and <code>Purchase</code>. Verify with <strong>Meta Pixel Helper</strong>.</td></tr>
+              <tr><td>29</td><td>LinkedIn Insight Tag</td><td><span class="pill pill-success">High</span></td><td>Fire base tag on All Pages; fire conversion on <code>generate_lead</code> or <code>thank-you.html</code>.</td></tr>
+              <tr><td>30</td><td>Floodlight Tags (CM360)</td><td><span class="pill pill-success">High</span></td><td>Counter tag on <code>view_item</code>; Sales tag on <code>purchase</code> passing Revenue &amp; Order ID.</td></tr>
+              <tr><td>31</td><td>Microsoft Advertising UET Tag</td><td><span class="pill pill-warning">Medium</span></td><td>Base UET tag on All Pages + Custom Event tag on <code>purchase</code> with revenue value.</td></tr>
+              <tr><td>32</td><td>Conversion Linker</td><td><span class="pill">Essential</span></td><td>Fire Google's built-in <strong>Conversion Linker</strong> on All Pages. Test by visiting <code>?gclid=TEST12345</code>.</td></tr>
+              <tr><td>33</td><td>Enhanced Conversions</td><td><span class="pill pill-success">High</span></td><td>Use <strong>User-Provided Data</strong> variable mapped to <code>user_data.email</code>, <code>user_data.phone_number</code>, and <code>user_data.address</code> on <code>purchase</code>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Ready-to-copy snippets -->
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top:0;">Sample Custom JS Variable (Meta <code>contents</code>)</h3>
+          <p class="form-hint">Transforms GA4 <code>ecommerce.items</code> into Meta Pixel's <code>content_ids</code> array inside GTM:</p>
+          <pre>function() {
+  var items = {{DLV - ecommerce.items}} || [];
+  return items.map(function(i) { return i.item_id; });
+}</pre>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">Sample Meta Pixel <code>Purchase</code> Tag (Custom HTML)</h3>
+          <p class="form-hint">Trigger on Custom Event equals <code>purchase</code>:</p>
+          <pre>&lt;script&gt;
+fbq('track', 'Purchase', {
+  content_ids: {{DLV - content_ids}},
+  content_type: 'product',
+  value: {{DLV - ecommerce.value}},
+  currency: {{DLV - ecommerce.currency}},
+  num_items: {{DLV - num_items}}
+});
+&lt;/script&gt;</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/datalayer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

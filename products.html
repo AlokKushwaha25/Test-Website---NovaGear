@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All 5 Products | NovaGear Demo Store</title>
+  <meta name="description" content="Browse all 5 NovaGear demo products with category filters, search, and sorting to test GTM &amp; GA4 ecommerce list tracking." />
+  <meta property="og:site_name" content="NovaGear Demo Store" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="All 5 Products | NovaGear Demo Store" />
+  <meta property="og:description" content="Footwear, Audio, Wearables, and Accessories ready for GTM &amp; Meta Pixel testing." />
+
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- =====================================================================
+       GOOGLE TAG MANAGER (HEAD) - Replace GTM-XXXXXXX
+       =====================================================================
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+  -->
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page-type="catalog" data-base="">
+  <!-- GOOGLE TAG MANAGER (NOSCRIPT)
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-XXXXXXX"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  -->
+
+  <div id="site-header"></div>
+
+  <main class="section">
+    <div class="container">
+      <div class="breadcrumbs"><a href="index.html">Home</a> &rsaquo; Products</div>
+      <div class="section-header" style="margin-top:8px;">
+        <div>
+          <h1>Product Catalog (5 Products)</h1>
+          <p>Fires <code>view_item_list</code> on load, <code>product_filter</code> on category click, <code>search</code> on typing, and <code>select_item</code> on product click.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-pills">
+          <button type="button" class="filter-btn active" data-filter-category="All">All (5)</button>
+          <button type="button" class="filter-btn" data-filter-category="Footwear">Footwear</button>
+          <button type="button" class="filter-btn" data-filter-category="Audio">Audio</button>
+          <button type="button" class="filter-btn" data-filter-category="Wearables">Wearables</button>
+          <button type="button" class="filter-btn" data-filter-category="Accessories">Accessories</button>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input id="catalog-search" type="search" class="input" placeholder="Search products or SKU..." style="width:220px;" />
+          <select id="catalog-sort" class="select" style="width:170px;">
+            <option value="featured">Sort: Featured</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="catalog-products-grid"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/datalayer.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
